@@ -103,7 +103,6 @@ void markHabitDoneToday(Habit habits[], int habitCount, DailyLog logs[], int *lo
     if (habits[index].streak > habits[index].best_streak) {
         habits[index].best_streak = habits[index].streak;
     }
-
     strcpy(habits[index].last_done, today);
     addCompletionLog(logs, logCount, nextLogId, habits[index].id, today);
     printf(GREEN "Habit marked done for today! Current streak: %d\n" RESET, habits[index].streak);
@@ -119,7 +118,6 @@ void weeklyReport(Habit habits[], int habitCount, DailyLog logs[], int logCount)
     }
     printf("\nWeekly Report (last 7 days)\n");
     printf("-----------------------------------------------------------------------------------------------\n");
-
     for (i = 0; i < habitCount; i++) {
         count = 0;
 
@@ -135,3 +133,4 @@ void weeklyReport(Habit habits[], int habitCount, DailyLog logs[], int logCount)
         printf("Habit: %-25s | Completed: %d time(s)\n", habits[i].name, count);
     }
 }
+

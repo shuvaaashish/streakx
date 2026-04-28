@@ -77,12 +77,9 @@ void searchHabitByName(Habit habits[], int habitCount) {
         printf(YELLOW "\nNo habits available to search.\n" RESET);
         return;
     }
-
     printf("Enter habit name to search: ");
     scanf(" %49[^\n]", name);
-
     index = findHabitIndexByName(habits, habitCount, name);
-
     if (index == -1) {
         printf(YELLOW "Habit not found.\n" RESET);
         return;
@@ -96,20 +93,20 @@ void searchHabitByName(Habit habits[], int habitCount) {
     printf("Last Done: %s\n",
            strlen(habits[index].last_done) == 0 ? "-" : habits[index].last_done);
 }
-
 void updateHabit(Habit habits[], int habitCount) {
     int id;
     int index;
     int choice;
-
-    if (habitCount == 0) {
+    if (habitCount == 0) 
+    {
         printf(YELLOW "\nNo habits available to update.\n" RESET);
         return;
     }
     printf("Enter habit ID to update: ");
     scanf("%d", &id);
-    index = findHabitIndexById(habits, habitCount, id);
-    if (index == -1) {
+    index=findHabitIndexById(habits, habitCount, id);
+    if (index==-1) 
+    {
         printf(YELLOW "Habit ID not found.\n" RESET);
         return;
     }
@@ -117,8 +114,8 @@ void updateHabit(Habit habits[], int habitCount) {
     printf("2. Update Category\n");
     printf("Choose update option: ");
     scanf("%d", &choice);
-
-    switch (choice) {
+    switch (choice) 
+    {
         case 1:
             printf("Enter new habit name: ");
             scanf(" %49[^\n]",habits[index].name);
@@ -134,7 +131,6 @@ void updateHabit(Habit habits[], int habitCount) {
             break;
     }
 }
-
 void deleteHabit(Habit habits[], int *habitCount, DailyLog logs[], int *logCount) 
 {
     int id;

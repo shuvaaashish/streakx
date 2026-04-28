@@ -2,10 +2,13 @@
 void makeHabitFileName(const char username[],char fileName[50])
 {
     sprintf(fileName,"%s_habits.dat", username);
+    //filename = ram_habits.dat
 }
+
 void makeLogFileName(const char username[], char fileName[50]) 
 {
     sprintf(fileName,"%s_logs.dat", username);
+    //filename = ram_logs.dat
 }
 //sita //stored[0]
 int findUserInFile(const char username[],User *foundUser) {
