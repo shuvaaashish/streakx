@@ -29,10 +29,7 @@ typedef struct User {
     char password[30];
 } User;
 
-void clearInputBuffer();
 void getTodayDate(char dateStr[15]);
-int isYesterday(const char *lastDate, const char *todayDate);
-int daysBetweenDates(const char *dateA, const char *dateB);
 
 void addHabit(Habit habits[], int *habitCount);
 void displayHabits(Habit habits[], int habitCount);

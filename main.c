@@ -3,7 +3,6 @@
 int getNextLogId(DailyLog logs[], int logCount) {
     int i;
     int maxId = 0;
-
     for (i = 0; i < logCount; i++) {
         if (logs[i].log_id > maxId) {
             maxId = logs[i].log_id;
@@ -12,7 +11,6 @@ int getNextLogId(DailyLog logs[], int logCount) {
 
     return maxId + 1;
 }
-
 void showMenu() {
     printf(RED "\n============================================ STREAKX ====================================================\n" RESET);
     printf("1. Add habit\n");
@@ -26,7 +24,6 @@ void showMenu() {
     printf("0. Exit and save\n");
     printf("Choose an option: ");
 }
-
 int main() {
     Habit habits[50];
     DailyLog logs[500];
@@ -38,18 +35,15 @@ int main() {
     int logoutRequested;
     int exitProgram = 0;
 
-    while (!exitProgram) {
-        if (!loginUser(currentUser)) {
+    while(!exitProgram) {
+        if(!loginUser(currentUser)) {
             return 0;
         }
-
         loadHabitsForUser(currentUser, habits, &habitCount);
         loadLogsForUser(currentUser, logs, &logCount);
         nextLogId = getNextLogId(logs, logCount);
-
         printf(GREEN "Welcome, %s!\n" RESET, currentUser);
         logoutRequested = 0;
-
         do {
             showMenu();
             scanf("%d", &choice);
@@ -98,7 +92,7 @@ int main() {
                     printf(YELLOW "Invalid choice. Please try again.\n" RESET);
                     break;
             }
-        } while (!logoutRequested && !exitProgram);
+        } while(!logoutRequested && !exitProgram);
     }
 
     return 0;
