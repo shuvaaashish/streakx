@@ -1,5 +1,5 @@
 #include "habits.h"
-
+//gcc main.c habits.c tracker.c fileio.c -o streakx && ./streakx
 int getNextLogId(DailyLog logs[], int logCount) {
     int i;
     int maxId = 0;
