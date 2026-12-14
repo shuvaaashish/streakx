@@ -53,3 +53,9 @@ The app stores data locally in the working directory:
 - Export reports to CSV
 - Dynamic memory instead of fixed-size arrays
 
+## Collaborators
+-Shuva Aashish Gyawali
+-Pranil Neupane
+-Pawan Neupane
+
+
